@@ -556,13 +556,16 @@
 </style>
 <link rel="stylesheet" href="mobile-portrait.css?v=20261027-2">
   <link rel="stylesheet" href="readability.css?v=20261112-portrait-2">
+<style>
+#pidam-gallery-home[hidden] { display: none; }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="header">
     <a class="brand" href="#" aria-label="神狼運輸 トップへ"><span class="brand-jp">神狼運輸<span class="brand-dot">.</span></span><span class="brand-en">SHINROU TRANSPORT</span></a>
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav id="navigation" aria-label="メインナビゲーション">
+    <nav id="navigation" aria-label="メインナビゲーション"><a id="pidam-gallery-home" href="https://pidamgallery.github.io/pg-HP/" hidden>ホーム</a>
       <a href="#about">神狼運輸について</a><a href="#services">事業内容</a><a href="#strengths">私たちの強み</a><a class="nav-contact" href="#contact">お問い合わせ <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -614,5 +617,14 @@
   <div class="lp-ending"><section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-intro"><p class="eyebrow">LET’S MOVE FORWARD</p><h2 id="contact-title">次の一歩を、<br>ともに。</h2><p>輸送のお悩みや、ご相談をお聞かせください。<br>まずはお話を伺うことから。</p><span class="contact-word" aria-hidden="true">CONTACT</span></div><div class="contact-panel"><span class="demo-label">SAMPLE / お問い合わせデモ</span><h3>輸送について相談する</h3><p>ご相談内容に合わせて、以下のボタンからフォームをご覧いただけます。</p><button class="button" type="button" id="open-contact">お問い合わせフォーム <span aria-hidden="true">↗</span></button><p class="demo-note">制作実績用の架空サイトです。<br>フォームに入力しても外部へ送信されません。</p></div></section>
 <footer><div class="footer-top"><a class="brand" href="#"><span class="brand-jp">神狼運輸<span class="brand-dot">.</span></span><span class="brand-en">SHINROU TRANSPORT</span></a><a class="back-top" href="#">PAGE TOP <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><p>本サイトは架空の運送会社を題材にした、Pidam Galleryの制作サンプルです。<br>実在する企業・団体とは関係ありません。</p><span>DESIGNED BY PIDAM GALLERY</span></div><div class="truck-lane" aria-hidden="true"><div class="truck-runner"><img src="assets/truck-footer-transparent.png" width="2170" height="725" alt="" decoding="async"></div></div></footer></div>
   <dialog id="contact-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><span class="eyebrow">CONTACT DEMO</span><button class="dialog-close" type="button" aria-label="フォームを閉じる">×</button></div><h2 id="dialog-title">お問い合わせ</h2><p class="dialog-note">デザイン確認用です。<br>個人情報は入力せず、仮の内容でお試しください。<br>入力内容は保存・送信されません。</p><form id="contact-form"><label>お名前 <span>必須</span><input name="name" required autocomplete="off" placeholder="例：サンプル 太郎" maxlength="80"></label><label>メールアドレス <span>必須</span><input type="email" name="email" required autocomplete="off" placeholder="sample@example.com" maxlength="150"></label><label>ご相談内容 <span>必須</span><textarea name="message" required rows="4" placeholder="ご相談内容のサンプルをご入力ください。" maxlength="2000"></textarea></label><button class="button" type="submit">入力内容を確認する（デモ） <span aria-hidden="true">→</span></button><p class="form-status" role="status" tabindex="-1"></p></form></dialog>
+<script>
+  if (document.referrer) {
+    const pidamGalleryHome = document.getElementById('pidam-gallery-home');
+    const sampleSource = new URL(document.referrer);
+    if (sampleSource.origin === pidamGalleryHome.origin && sampleSource.pathname === '/pg-HP/lp-sample.html') {
+      pidamGalleryHome.hidden = false;
+    }
+  }
+</script>
 </body>
 </html>
