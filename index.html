@@ -558,12 +558,30 @@
   <link rel="stylesheet" href="readability.css?v=20261112-portrait-2">
 <style>
 #pidam-gallery-home[hidden] { display: none; }
+.header > #pidam-gallery-home-mobile { display: none; }
+@media (max-width: 760px) {
+  #pidam-gallery-home { display: none; }
+  .header > #pidam-gallery-home-mobile:not([hidden]) {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-inline: auto 8px;
+    padding-inline: 10px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
 </style>
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="header">
     <a class="brand" href="#" aria-label="神狼運輸 トップへ"><span class="brand-jp">神狼運輸<span class="brand-dot">.</span></span><span class="brand-en">SHINROU TRANSPORT</span></a>
+    <a id="pidam-gallery-home-mobile" href="https://pidamgallery.github.io/pg-HP/" hidden>ホーム</a>
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
     <nav id="navigation" aria-label="メインナビゲーション"><a id="pidam-gallery-home" href="https://pidamgallery.github.io/pg-HP/" hidden>ホーム</a>
       <a href="#about">神狼運輸について</a><a href="#services">事業内容</a><a href="#strengths">私たちの強み</a><a class="nav-contact" href="#contact">お問い合わせ <span aria-hidden="true">↗</span></a>
@@ -623,6 +641,7 @@
     const sampleSource = new URL(document.referrer);
     if (sampleSource.origin === pidamGalleryHome.origin && sampleSource.pathname === '/pg-HP/lp-sample.html') {
       pidamGalleryHome.hidden = false;
+      document.getElementById('pidam-gallery-home-mobile').hidden = false;
     }
   }
 </script>
